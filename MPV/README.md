@@ -16,7 +16,7 @@ brew install --cask mpv
 ## Symlink Config Files
 
 ```bash
-ln -s ~/.dotfiles/MPV ~/.mpv
+ln -s ~/.dotfiles/MPV ~/.config/mpv
 ```
 
 
