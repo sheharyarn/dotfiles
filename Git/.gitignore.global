@@ -42,3 +42,4 @@ Temporary Items
 # sftp configuration file
 sftp-config.json
 
+**/.claude/settings.local.json
