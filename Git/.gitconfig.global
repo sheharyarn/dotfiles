@@ -52,6 +52,17 @@
   side-by-side = false
 
 
+# Agent Helpers for gh-cli
+# ------------------------
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+
 # Custom Aliases
 # --------------
 
