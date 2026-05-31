@@ -1,24 +1,10 @@
-[core]
-  excludesfile = ~/.dotfiles/Git/.gitignore.global
-  pager = delta
+# Identity & Auth
+# ---------------
 
 [user]
   name = Sheharyar Naseer
   email = hello@sheharyar.me
   signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO2FWh8rGe1WZqct8PLZDltLeTwE5IKo+ZNqEnZQzrLQ
-
-[push]
-  default = simple
-  followTags = true
-
-[pull]
-  rebase = true
-
-[init]
-  defaultBranch = main
-
-[hub]
-  protocol = ssh
 
 [commit]
   gpgsign = true
@@ -29,6 +15,27 @@
 [gpg "ssh"]
   program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
   allowedSignersFile = ~/.ssh/allowed_signers
+
+[hub]
+  protocol = ssh
+
+
+# Core Settings
+# -------------
+
+[core]
+  excludesfile = ~/.dotfiles/Git/.gitignore.global
+  pager = delta
+
+[push]
+  default = simple
+  followTags = true
+
+[pull]
+  rebase = true
+
+[init]
+  defaultBranch = main
 
 [interactive]
   diffFilter = delta --color-only
@@ -44,8 +51,13 @@
   line-numbers = true
   side-by-side = false
 
+
+# Custom Aliases
+# --------------
+
 [alias]
 	alias-master-as-main = !git symbolic-ref refs/heads/main refs/heads/master && git symbolic-ref refs/remotes/origin/main refs/remotes/origin/master && git switch main
+
 
 # Company/Project Specific
 # ------------------------
