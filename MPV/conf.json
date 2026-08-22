@@ -57,6 +57,7 @@
     "mpv_ext_start_retry_delay_ms": 3000,
     "mpv_log_level": "info",
     "notify_updates": true,
+    "osc_style": "mpvtk",
     "path_substitutions": [],
     "play_cmd": null,
     "playback_timeout": 30,
