@@ -19,6 +19,7 @@ export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
+
 # Search Configs (fzf/rg)
 export IGNORED_DIRS="{.git,.bzr,.svn,.hg,CVS,node_modules,dist,deps,_build,.backstop,.elixir_ls,.cache,.next,out}"
 export RG_DEFAULT_FLAGS=(--no-ignore-vcs --hidden --follow --max-columns 150)
@@ -75,6 +76,11 @@ export GOPATH=$HOME/go
 export PATH=$PATH:$GOPATH/bin
 
 
+# Java Configs
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
+
+
 # ASDF Configs
 # export ASDF_DIR=/usr/local/opt/asdf/libexec   # (manual install)
 export ASDF_DIR=/opt/homebrew/opt/asdf/libexec  # (homebrew install)
@@ -123,4 +129,3 @@ done
 
 # Load .localrc for SUPER SECRET STUFF (at the end)
 [[ -a ~/.localrc ]] && source ~/.localrc
-
