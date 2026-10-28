@@ -80,6 +80,9 @@ export PATH=$PATH:$GOPATH/bin
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
 
+# Add Maestro for mobile dev
+export PATH=$PATH:$HOME/.maestro/bin
+
 
 # ASDF Configs
 # export ASDF_DIR=/usr/local/opt/asdf/libexec   # (manual install)
