@@ -3149,6 +3149,14 @@
 				</dict>
 				<key>Is Hotkey Window</key>
 				<false/>
+				<key>Old Height</key>
+				<real>0.0</real>
+				<key>Old Width</key>
+				<real>0.0</real>
+				<key>Old X Origin</key>
+				<real>0.0</real>
+				<key>Old Y Origin</key>
+				<real>0.0</real>
 				<key>Saved Window Type</key>
 				<integer>13</integer>
 				<key>Screen</key>
@@ -5992,7 +6000,7 @@
 				<key>Width</key>
 				<real>1512</real>
 				<key>Window Type</key>
-				<integer>13</integer>
+				<integer>4</integer>
 				<key>Window Type Percentage</key>
 				<array>
 					<real>-1</real>
@@ -6023,14 +6031,20 @@
 				</dict>
 				<key>Is Hotkey Window</key>
 				<false/>
+				<key>Old Height</key>
+				<real>0.0</real>
+				<key>Old Width</key>
+				<real>0.0</real>
+				<key>Old X Origin</key>
+				<real>0.0</real>
+				<key>Old Y Origin</key>
+				<real>0.0</real>
 				<key>Saved Window Type</key>
 				<integer>13</integer>
 				<key>Screen</key>
 				<integer>0</integer>
-				<key>Scroller Width</key>
-				<real>0.0</real>
 				<key>Selected Tab Index</key>
-				<integer>0</integer>
+				<integer>5</integer>
 				<key>Tabs</key>
 				<array>
 					<dict>
@@ -16394,7 +16408,7 @@
 									<array>
 										<dict>
 											<key>Is Active</key>
-											<integer>1</integer>
+											<integer>0</integer>
 											<key>Session</key>
 											<dict>
 												<key>Bookmark</key>
@@ -17048,7 +17062,7 @@
 													<string>$$</string>
 												</dict>
 												<key>Working Directory</key>
-												<string>/Users/Psy/code/sruplex/clients/ic-realtime/lionheart-backend</string>
+												<string>/Users/Psy/code</string>
 											</dict>
 											<key>View Type</key>
 											<string>SessionView</string>
@@ -17720,7 +17734,7 @@
 													<string>$$</string>
 												</dict>
 												<key>Working Directory</key>
-												<string>/Users/Psy/code/sruplex/clients/ic-realtime/lionheart-backend</string>
+												<string>/Users/Psy/code</string>
 											</dict>
 											<key>View Type</key>
 											<string>SessionView</string>
@@ -17755,7 +17769,7 @@
 								</dict>
 								<dict>
 									<key>Is Active</key>
-									<integer>0</integer>
+									<integer>1</integer>
 									<key>Session</key>
 									<dict>
 										<key>Bookmark</key>
@@ -18409,7 +18423,7 @@
 											<string>$$</string>
 										</dict>
 										<key>Working Directory</key>
-										<string>/Users/Psy/code/sruplex/clients/ic-realtime/lionheart-backend</string>
+										<string>/Users/Psy/code</string>
 									</dict>
 									<key>View Type</key>
 									<string>SessionView</string>
@@ -18445,7 +18459,7 @@
 						<key>Tab GUID</key>
 						<string>F9960579-C86C-431D-9132-76912BD259A4</string>
 						<key>Title Override</key>
-						<string>ICR LH</string>
+						<string>Dotfiles</string>
 					</dict>
 				</array>
 				<key>TerminalGuid</key>
@@ -18470,7 +18484,7 @@
 				<key>Width</key>
 				<real>1512</real>
 				<key>Window Type</key>
-				<integer>13</integer>
+				<integer>4</integer>
 				<key>Window Type Percentage</key>
 				<array>
 					<real>-1</real>
@@ -18479,7 +18493,7 @@
 				<key>X Origin</key>
 				<real>0.0</real>
 				<key>Y Origin</key>
-				<real>-25</real>
+				<real>0.0</real>
 			</dict>
 		</array>
 	</dict>
