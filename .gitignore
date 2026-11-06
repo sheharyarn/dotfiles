@@ -3,6 +3,9 @@
 # Ignore Vim Plugin files
 /Vim/plugin/
 
-# Ignore Jellyfin-MPV-Shim credentials and artifacts
+# Ignore MPV & Jellyfin-MPV-Shim credentials and artifacts
 /MPV/cred.json
+/MPV/users.json
 /MPV/raw_images.bin
+/MPV/instance.lock*
+/MPV/offline/
