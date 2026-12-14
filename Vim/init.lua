@@ -251,7 +251,7 @@ local on_attach = function()
   --vim.cmd [[inoremap <silent><expr> <C-d> compe#scroll({ 'delta': -4 })]]
 end
 
-require('lspconfig').elixirls.setup({
+vim.lsp.config('elixirls', {
   cmd = {path_to_elixirls},
   capabilities = capabilities,
   on_attach = on_attach,
@@ -267,11 +267,8 @@ require('lspconfig').elixirls.setup({
       fetchDeps = false
     }
   },
-  flags = {
-    -- This will be the default in neovim 0.7+
-    debounce_text_changes = 150,
-  },
 })
+vim.lsp.enable('elixirls')
 
 
 
