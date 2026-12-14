@@ -126,33 +126,26 @@ return require('packer').startup(function()
     end
   }
 
-  -- Syntax highlighting
+  -- Syntax highlighting (requires `tree-sitter-cli`)
   use {
     'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
     run = ':TSUpdate',
     config = function()
-      require('nvim-treesitter.configs').setup({
-        -- Languages to support
-        ensure_installed = {
-          'elixir', 'eex', 'heex', 'erlang', 'gleam',
-          'python', 'ruby', 'kotlin', 'java', 'rust', 'dart', 'zig',
-          'javascript', 'typescript', 'jsdoc', 'comment', 'lua',
-          'html', 'css', 'scss', 'vue', 'json', 'markdown',
-          'bash', 'dockerfile', 'toml', 'yaml', 'graphql', 'vim',
-        },
+      -- Languages to support
+      require('nvim-treesitter').install({
+        'elixir', 'eex', 'heex', 'erlang', 'gleam',
+        'python', 'ruby', 'kotlin', 'java', 'rust', 'dart', 'zig',
+        'javascript', 'typescript', 'jsdoc', 'comment', 'lua',
+        'html', 'css', 'scss', 'vue', 'json', 'markdown', 'markdown_inline',
+        'bash', 'dockerfile', 'toml', 'yaml', 'graphql', 'vim', 'vimdoc',
+      })
 
-        -- Install languages synchronously (only applied to `ensure_installed`)
-        sync_install = false,
-
-        -- List of parsers to ignore installing
-        ignore_install = { },
-
-        highlight = {
-          enable = true,
-
-          -- list of language that will be disabled
-          disable = { },
-        }
+      -- Integrate TS with nvim's native highlighting
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
       })
     end,
   }
