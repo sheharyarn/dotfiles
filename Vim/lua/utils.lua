@@ -162,41 +162,47 @@ end
 
 -- Generate Plugin Snapshot
 -- ------------------------
--- Creates a snapshot of all Packer plugins installed
--- and their version numbers, and saves them to a
--- default location at ~/.dotfiles/Vim/plugins.snapshot
+-- Creates a sorted snapshot of all installed Packer
+-- plugins with their commits/versions, and saves it
+-- to ~/.dotfiles/Vim/plugins.snapshot
+--
+-- To use this:
+--   :lua create_snapshot()
+--
+-- To rollback installation to a snapshot:
+--   :PackerSnapshotRollback ~/.dotfiles/Vim/plugins.snapshot
+--
 create_snapshot = function()
-  local SNAPSHOT_PATH = VIM_DIR .. '/plugins.snapshot';
+  local SNAPSHOT_PATH = VIM_DIR .. '/plugins.snapshot'
 
-  -- Ensure Packer is available
-  if is_module_available('packer') then
-    local packer = require('packer')
-    local snapshot = require('packer.snapshot')
-    local async = require('packer.async').sync
-    local await = require('packer.async').wait
-    local tempfile = vim.fn.tempname()
-    local sorted =  VIM_DIR .. '/plugins.sorted'
-
-    -- Delete Snapshot if an older one already exists
-    if vim.fn.filereadable(SNAPSHOT_PATH) then
-      vim.fn.delete(SNAPSHOT_PATH)
-    end
-
-    packer.snapshot(SNAPSHOT_PATH)
-
-    --async(function()
-    --  --packer.__manage_all()
-    --  --local target_plugins = plugins
-    --  --
-    --  --await(snapshot.create(SNAPSHOT_PATH, {}))
-    --  --
-
-    --  --vim.fn.delete(tempfile)
-    --  sleep(2)
-    --  os.execute('jq --sort-keys . ' .. SNAPSHOT_PATH .. ' > ' .. sorted)
-    --end)()
-    --print(tempfile)
-  else
+  -- `packer_plugins` should be set by packer_compiled.lua
+  if not packer_plugins then
     print('Packer Unavailable')
+    return
   end
+
+  local names = vim.tbl_keys(packer_plugins)
+  table.sort(names, function(a, b) return a:lower() < b:lower() end)
+
+  local entries = {}
+  for _, name in ipairs(names) do
+    local path = packer_plugins[name].path
+    local out = vim.fn.systemlist({ 'git', '-C', path, 'rev-parse', '--short', 'HEAD' })
+
+    if vim.v.shell_error == 0 and out[1] then
+      local key = vim.fn.json_encode(name)
+      table.insert(entries, string.format('  %s: { "commit": "%s" }', key, out[1]))
+    else
+      print('Could not snapshot ' .. name)
+    end
+  end
+
+  local lines = { '{' }
+  for i, entry in ipairs(entries) do
+    table.insert(lines, entry .. (i < #entries and ',' or ''))
+  end
+  table.insert(lines, '}')
+
+  vim.fn.writefile(lines, SNAPSHOT_PATH)
+  print(string.format('Snapshot of %d plugins written to %s', #entries, SNAPSHOT_PATH))
 end
